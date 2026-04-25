@@ -50,13 +50,13 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    display: none;
+    display: none !important;
     flex-direction: column;
     z-index: 10;
 }
 
 .screen.active {
-    display: flex;
+    display: flex !important;
 }
 
 /* Splash Screen */
@@ -218,7 +218,6 @@ button {
 /* Battle Screen */
 #screen-battle {
     background: #90caf9;
-    display: flex;
     flex-direction: column;
 }
 
