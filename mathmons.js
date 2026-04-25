@@ -1,7 +1,7 @@
 const MATHMONS = {
     'grass_1': {
         id: 'grass_1',
-        name: 'Sominha',
+        name: 'Bulbasoma',
         type: 'soma',
         rarity: 'common',
         sprite: 'assets/sprites/grass_mon.png',
@@ -24,7 +24,7 @@ const MATHMONS = {
     },
     'fire_1': {
         id: 'fire_1',
-        name: 'Menuz',
+        name: 'Charmasub',
         type: 'subtracao',
         rarity: 'common',
         sprite: 'assets/sprites/fire_mon.png',
@@ -36,7 +36,7 @@ const MATHMONS = {
     },
     'water_1': {
         id: 'water_1',
-        name: 'Dividu',
+        name: 'Squirdiv',
         type: 'divisao',
         rarity: 'common',
         sprite: 'assets/sprites/water_mon.png',
@@ -47,7 +47,7 @@ const MATHMONS = {
     },
     'electric_1': {
         id: 'electric_1',
-        name: 'Multiz',
+        name: 'Pikamulti',
         type: 'multiplicacao',
         rarity: 'common',
         sprite: 'assets/sprites/electric_mon.png',
