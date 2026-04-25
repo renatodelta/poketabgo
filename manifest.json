@@ -1,0 +1,16 @@
+{
+  "name": "Poketab Go",
+  "short_name": "Poketab",
+  "description": "Capture Mathmons resolvendo contas!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#4CAF50",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "assets/sprites/grass_mon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

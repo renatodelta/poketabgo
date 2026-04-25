@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Poketab Go - Matemática Divertida</title>
+    <meta name="description" content="Capture e evolua Mathmons resolvendo contas matemáticas! Um jogo educativo e viciante.">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Splash Screen -->
+        <section id="screen-splash" class="screen active">
+            <div class="logo-container">
+                <h1 class="pixel-title">POKETAB<span class="go">GO</span></h1>
+                <p class="subtitle">A Jornada Matemática</p>
+            </div>
+            <div class="starter-preview">
+                <img src="assets/sprites/electric_mon.png" alt="Mathmon" class="bounce">
+            </div>
+            <button id="btn-start" class="btn-retro">JOGAR</button>
+            <p class="footer-text">Toque para começar sua aventura!</p>
+        </section>
+
+        <!-- World Map / Progression -->
+        <section id="screen-world" class="screen">
+            <header class="game-header">
+                <div class="player-info">
+                    <span id="player-lvl">LV. 1</span>
+                    <span id="player-name">TREINADOR</span>
+                </div>
+                <div class="player-stats">
+                    <span id="player-score">⭐ 0</span>
+                </div>
+            </header>
+            <div class="world-selector">
+                <div class="world-card locked" data-world="1">
+                    <div class="world-icon">✖️</div>
+                    <div class="world-info">
+                        <h3>Mundo 1</h3>
+                        <p>Multiplicação</p>
+                    </div>
+                </div>
+                <div class="world-card locked" data-world="2">
+                    <div class="world-icon">➖</div>
+                    <div class="world-info">
+                        <h3>Mundo 2</h3>
+                        <p>Subtração</p>
+                    </div>
+                </div>
+                <div class="world-card locked" data-world="3">
+                    <div class="world-icon">➕</div>
+                    <div class="world-info">
+                        <h3>Mundo 3</h3>
+                        <p>Soma</p>
+                    </div>
+                </div>
+                <div class="world-card locked" data-world="4">
+                    <div class="world-icon">➗</div>
+                    <div class="world-info">
+                        <h3>Mundo 4</h3>
+                        <p>Divisão</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="bottom-nav">
+                <button id="btn-collection" class="btn-icon">📁</button>
+                <button id="btn-home" class="btn-icon active">🏠</button>
+                <button id="btn-settings" class="btn-icon">⚙️</button>
+            </nav>
+        </section>
+
+        <!-- Battle Screen -->
+        <section id="screen-battle" class="screen">
+            <div class="battle-bg">
+                <!-- Enemy Info -->
+                <div class="enemy-status box-retro">
+                    <div class="name-bar">
+                        <span id="enemy-name">MATHMON</span>
+                        <span id="enemy-lvl">Lvl 5</span>
+                    </div>
+                    <div class="hp-container">
+                        <span>HP</span>
+                        <div class="hp-bar-bg"><div id="enemy-hp-fill" class="hp-fill green"></div></div>
+                    </div>
+                </div>
+
+                <div class="enemy-sprite-container">
+                    <img id="enemy-sprite" src="assets/sprites/fire_mon.png" alt="Enemy">
+                </div>
+
+                <!-- Player Sprite -->
+                <div class="player-sprite-container">
+                    <img id="player-sprite" src="assets/sprites/grass_mon.png" alt="Player">
+                </div>
+
+                <!-- Player Status -->
+                <div class="player-status box-retro">
+                    <div class="name-bar">
+                        <span id="active-mon-name">MATHMON</span>
+                        <span id="active-mon-lvl">Lvl 5</span>
+                    </div>
+                    <div class="hp-container">
+                        <span>HP</span>
+                        <div class="hp-bar-bg"><div id="player-hp-fill" class="hp-fill green"></div></div>
+                    </div>
+                    <div class="exp-bar-bg"><div id="player-exp-fill" class="exp-fill"></div></div>
+                </div>
+            </div>
+
+            <div class="battle-ui">
+                <div id="battle-dialog" class="dialog-box box-retro">
+                    <p id="dialog-text">Um MATHMON selvagem apareceu!</p>
+                </div>
+                
+                <div id="math-input-container" class="math-panel box-retro hidden">
+                    <div class="problem-display">
+                        <span id="math-problem">5 x 5 = ?</span>
+                    </div>
+                    <div class="answer-grid">
+                        <button class="btn-ans">10</button>
+                        <button class="btn-ans">25</button>
+                        <button class="btn-ans">15</button>
+                        <button class="btn-ans">20</button>
+                    </div>
+                </div>
+
+                <div id="battle-actions" class="action-grid">
+                    <button id="btn-attack" class="btn-retro">LUTAR</button>
+                    <button id="btn-capture" class="btn-retro" disabled>CAPTURAR</button>
+                    <button id="btn-flee" class="btn-retro">FUGIR</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection Screen -->
+        <section id="screen-collection" class="screen">
+            <header class="screen-header">
+                <h2>COLEÇÃO</h2>
+                <button id="btn-close-collection" class="btn-close">×</button>
+            </header>
+            <div id="collection-grid" class="mon-grid">
+                <!-- Dynamic Content -->
+            </div>
+        </section>
+
+        <!-- Evolution Animation Overlay -->
+        <div id="evolution-overlay" class="overlay hidden">
+            <div class="evo-content">
+                <h2 class="evo-title">O que está acontecendo?</h2>
+                <div class="evo-sprites">
+                    <img id="evo-before" src="" class="evo-mon">
+                    <div class="evo-light"></div>
+                    <img id="evo-after" src="" class="evo-mon hidden">
+                </div>
+                <p id="evo-msg">Seu Mathmon está evoluindo!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="mathmons.js"></script>
+    <script src="game.js"></script>
+    <!-- <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+    </script> -->
+</body>
+</html>
